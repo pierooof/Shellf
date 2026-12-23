@@ -51,8 +51,9 @@ export const useResources = (params: Record<string, string>) => {
     placeholderData: keepPreviousData,
   })
 }
-export const useResource = (id: string) =>
-  useQuery({ queryKey: ['resource', id], queryFn: () => api.get<Resource>(`/resources/${id}`) })
+export const resourceQuery = (id: string) =>
+  queryOptions({ queryKey: ['resource', id], queryFn: () => api.get<Resource>(`/resources/${id}`) })
+export const useResource = (id: string) => useQuery(resourceQuery(id))
 export const useTags = () => useQuery({ queryKey: ['tags'], queryFn: () => api.get<TagCount[]>('/tags') })
 export const useCategories = () =>
   useQuery({ queryKey: ['categories'], queryFn: () => api.get<Category[]>('/categories') })

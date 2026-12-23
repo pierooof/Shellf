@@ -11,8 +11,8 @@ import {
   type User,
 } from '../../../../shared/schemas/auth.ts'
 import { ThemeToggle } from '../../app/theme.tsx'
-import { Logo } from '../../components/Logo.tsx'
 import { FormError, TextField, useTitle } from '../../components/ui.tsx'
+import { Letters } from '../collections/Shelf.tsx'
 import { api } from '../../lib/api.ts'
 import { useFormErrors } from '../../lib/forms.ts'
 import { meQuery, queryClient } from '../../lib/queries.ts'
@@ -20,16 +20,21 @@ import { meQuery, queryClient } from '../../lib/queries.ts'
 function AuthLayout({ title, children, footer }: { title: string; children: ReactNode; footer?: ReactNode }) {
   useTitle(title)
   return (
-    <div className="flex min-h-dvh flex-col">
-      <header className="flex h-14 items-center justify-between px-4 sm:px-6">
-        <Logo />
-        <ThemeToggle />
-      </header>
-      <main className="mx-auto w-full max-w-sm flex-1 px-4 pt-[10vh] pb-12">
-        <h1 className="mb-6">{title}</h1>
-        {children}
-        {footer && <p className="text-muted mt-6">{footer}</p>}
-      </main>
+    <div className="grid min-h-dvh grid-rows-[auto_1fr] lg:grid-cols-[1.35fr_1fr] lg:grid-rows-1">
+      <div className="bg-sunken flex items-end px-4 pt-5 lg:px-10 lg:pt-10 lg:pb-[12vh]">
+        <Letters text="SHELLF" className="h-32 w-full sm:h-48 lg:h-full" />
+      </div>
+      <div className="flex flex-col">
+        <header className="flex h-16 items-center justify-end px-4 sm:px-6">
+          <span className="sr-only">Shellf</span>
+          <ThemeToggle />
+        </header>
+        <main className="mx-auto w-full max-w-sm flex-1 px-4 pt-6 pb-12 lg:pt-[12vh]">
+          <h1 className="mb-6">{title}</h1>
+          {children}
+          {footer && <p className="text-muted mt-6">{footer}</p>}
+        </main>
+      </div>
     </div>
   )
 }

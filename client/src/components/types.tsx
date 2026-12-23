@@ -4,11 +4,11 @@ import { SNIPPET_TYPES, type ResourceType } from '../../../shared/schemas/resour
 type Meta = { label: string; plural: string; icon: LucideIcon; text: string; spine: string }
 
 export const TYPES: Record<ResourceType, Meta> = {
-  CODE: { label: 'Código', plural: 'Código', icon: Code, text: 'text-code', spine: 'bg-code' },
-  COMMAND: { label: 'Comando', plural: 'Comandos', icon: Terminal, text: 'text-command', spine: 'bg-command' },
-  NOTE: { label: 'Nota', plural: 'Notas', icon: FileText, text: 'text-note', spine: 'bg-note' },
-  CONFIG: { label: 'Configuración', plural: 'Configuraciones', icon: SlidersHorizontal, text: 'text-config', spine: 'bg-config' },
-  BOOKMARK: { label: 'Bookmark', plural: 'Bookmarks', icon: Bookmark, text: 'text-bookmark', spine: 'bg-bookmark' },
+  CODE: { label: 'Código', plural: 'Código', icon: Code, text: 'text-code', spine: 'bg-code-cloth text-white' },
+  COMMAND: { label: 'Comando', plural: 'Comandos', icon: Terminal, text: 'text-command', spine: 'bg-command-cloth text-white' },
+  NOTE: { label: 'Nota', plural: 'Notas', icon: FileText, text: 'text-note', spine: 'bg-note-cloth text-black' },
+  CONFIG: { label: 'Configuración', plural: 'Configuraciones', icon: SlidersHorizontal, text: 'text-config', spine: 'bg-config-cloth text-white' },
+  BOOKMARK: { label: 'Bookmark', plural: 'Bookmarks', icon: Bookmark, text: 'text-bookmark', spine: 'bg-bookmark-cloth text-black' },
 }
 export const SNIPPETS = SNIPPET_TYPES.join(',')
 

@@ -15,11 +15,12 @@ El email identifica tu cuenta y no se puede cambiar después. La sesión dura 7 
 
 ![Pantalla de inicio de Shellf](tutorial/inicio.png)
 
-- **Menú de la izquierda:** todas las secciones. En el móvil se abre con el botón de menú.
-- **Buscador de arriba:** busca en todo lo que has guardado.
+- **Menú de arriba:** todas las secciones. En el móvil se abre con el botón de menú.
+- **La balda:** lo último que has guardado o cambiado. Cada libro es un recurso y su color indica el tipo. Pasa por encima para ver de qué va y púlsalo para abrirlo.
+- **Añadir a la balda:** crea un recurso eligiendo ya su tipo.
+- **Buscador:** busca en todo lo que has guardado.
 - **Nuevo:** guarda algo desde cualquier página.
 - **Colecciones:** cada una es una balda, y cada lomo de color es un recurso.
-- **Recientes:** lo último que has guardado o cambiado.
 
 ## 3. Guarda tu primer recurso
 
@@ -90,7 +91,7 @@ Se ven todos sus elementos completos, también los que añadas más tarde. Para 
 ## 8. Tu cuenta
 
 - **Tema claro u oscuro:** con el botón de la luna o el sol.
-- **Nombre y contraseña:** pulsa tu nombre, abajo en el menú, para abrir el perfil. Al cambiar la contraseña se cierran las sesiones de tus otros dispositivos.
+- **Nombre y contraseña:** pulsa tu nombre en el menú para abrir el perfil. Al cambiar la contraseña se cierran las sesiones de tus otros dispositivos.
 - **Contraseña olvidada:** pulsa **He olvidado mi contraseña** en la pantalla de acceso. Te llega un enlace que caduca a los 30 minutos.
 
 ### Borrar la cuenta

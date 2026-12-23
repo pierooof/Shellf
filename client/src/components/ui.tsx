@@ -150,9 +150,9 @@ export function Loading() {
 
 export function Empty({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="border-control/50 rounded-lg border border-dashed px-6 py-12 text-center">
-      <p className="font-medium">{title}</p>
-      {children && <div className="text-muted mx-auto mt-1 max-w-md">{children}</div>}
+    <div className="border-ink border-b-8 pt-10 pb-8">
+      <p className="font-stretch-condensed text-3xl leading-tight font-bold">{title}</p>
+      {children && <div className="text-muted mt-2 max-w-md">{children}</div>}
     </div>
   )
 }

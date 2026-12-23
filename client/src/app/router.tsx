@@ -1,9 +1,10 @@
 import { createBrowserRouter, Navigate, Outlet, useLocation, useRouteError } from 'react-router'
-import { Empty, ErrorState, Loading } from '../components/ui.tsx'
+import { ErrorState, Loading, useTitle } from '../components/ui.tsx'
 import { ForgotPassword, Login, Register, ResetPassword } from '../features/auth/AuthPages.tsx'
 import { CollectionPage } from '../features/collections/CollectionPage.tsx'
 import { CollectionsPage } from '../features/collections/CollectionsPage.tsx'
 import { PublicCollectionPage } from '../features/collections/PublicCollectionPage.tsx'
+import { Letters } from '../features/collections/Shelf.tsx'
 import { Dashboard } from '../features/dashboard/Dashboard.tsx'
 import { ProfilePage } from '../features/profile/ProfilePage.tsx'
 import { Bookmarks, Favorites, Search, Snippets } from '../features/resources/lists.tsx'
@@ -27,6 +28,17 @@ function GuestOnly() {
   const from = (useLocation().state as { from?: string } | null)?.from ?? '/'
   if (isPending) return <Loading />
   return user ? <Navigate to={from} replace /> : <Outlet />
+}
+
+function NotFound() {
+  useTitle('Página no encontrada')
+  return (
+    <>
+      <Letters text="404" className="h-72 max-w-md" />
+      <h1 className="mt-6">Este hueco está vacío</h1>
+      <p className="text-muted mt-3">La página no existe. Revisa la dirección o usa el buscador.</p>
+    </>
+  )
 }
 
 function CrashPage() {
@@ -66,7 +78,7 @@ export const router = createBrowserRouter([
           { path: '/collections', element: <CollectionsPage /> },
           { path: '/collections/:id', element: <CollectionPage /> },
           { path: '/profile', element: <ProfilePage /> },
-          { path: '*', element: <Empty title="Esta página no existe">Revisa la dirección o usa el buscador.</Empty> },
+          { path: '*', element: <NotFound /> },
         ],
       },
     ],

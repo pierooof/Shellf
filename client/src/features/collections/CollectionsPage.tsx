@@ -26,7 +26,7 @@ export function CollectionsPage() {
       ) : !data ? (
         <Loading />
       ) : data.length ? (
-        <ul className="grid gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {data.map((c) => (
             <Shelf key={c.id} collection={c} />
           ))}

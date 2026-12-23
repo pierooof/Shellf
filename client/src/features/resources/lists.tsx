@@ -8,7 +8,7 @@ export function Snippets() {
   useTitle('Snippets')
   return (
     <>
-      <h1 className="mb-5">Snippets</h1>
+      <h1 className="mb-8">Snippets</h1>
       <ResourceBrowser
         scope="snippets"
         empty={
@@ -29,7 +29,7 @@ export function Bookmarks() {
   const [managing, setManaging] = useState(false)
   return (
     <>
-      <div className="mb-5 flex items-center justify-between gap-4">
+      <div className="mb-8 flex items-end justify-between gap-4">
         <h1>Bookmarks</h1>
         <button type="button" className="btn btn-secondary" onClick={() => setManaging(true)}>
           Categorías
@@ -55,7 +55,7 @@ export function Favorites() {
   useTitle('Favoritos')
   return (
     <>
-      <h1 className="mb-5">Favoritos</h1>
+      <h1 className="mb-8">Favoritos</h1>
       <ResourceBrowser
         scope="favorites"
         empty={<Empty title="Aún no hay favoritos">Marca la estrella de un recurso para tenerlo a mano aquí.</Empty>}
@@ -68,7 +68,7 @@ export function Search() {
   useTitle('Búsqueda')
   return (
     <>
-      <h1 className="mb-5">Búsqueda</h1>
+      <h1 className="mb-8">Búsqueda</h1>
       <ResourceBrowser
         scope="search"
         empty={<Empty title="Tu biblioteca está vacía">Crea un recurso y aparecerá aquí.</Empty>}

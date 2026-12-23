@@ -23,6 +23,7 @@ function Detail({ resource: r }: { resource: Resource }) {
   const navigate = useNavigate()
   const toast = useToast()
   const [dialog, setDialog] = useState<'delete' | 'collections'>()
+  const Icon = TYPES[r.type].icon
   const remove = useMutation({
     mutationFn: () => api.delete(`/resources/${r.id}`),
     onSuccess: () => {
@@ -34,10 +35,15 @@ function Detail({ resource: r }: { resource: Resource }) {
 
   return (
     <article>
-      <header className="relative pl-5">
-        <span aria-hidden className={`absolute inset-y-1 left-0 w-1.5 rounded-sm ${TYPES[r.type].spine}`} />
-        <h1 className="break-words">{r.title}</h1>
-        {r.description && <p className="text-muted mt-1.5 max-w-[70ch] break-words whitespace-pre-line">{r.description}</p>}
+      <header
+        style={{ viewTransitionName: 'cover' }}
+        className={`flex min-h-56 flex-col justify-between gap-10 rounded-md p-5 sm:min-h-72 sm:p-8 ${TYPES[r.type].spine}`}
+      >
+        <Icon size={36} strokeWidth={1.75} aria-hidden />
+        <div>
+          <h1 className={`break-words ${r.title.length > 60 ? 'text-3xl sm:text-4xl' : 'sm:text-[clamp(3rem,7vw,5.5rem)]'}`}>{r.title}</h1>
+          {r.description && <p className="mt-3 text-lg max-w-[70ch] break-words whitespace-pre-line">{r.description}</p>}
+        </div>
       </header>
 
       <div className="my-5 flex flex-wrap items-center gap-2">

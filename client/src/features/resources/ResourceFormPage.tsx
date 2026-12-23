@@ -115,7 +115,7 @@ function ResourceForm({ resource, initialType }: { resource?: Resource; initialT
   return (
     <form
       noValidate
-      className="space-y-5"
+      className="max-w-4xl space-y-5"
       onSubmit={(e) => {
         e.preventDefault()
         setDuplicateId(undefined)

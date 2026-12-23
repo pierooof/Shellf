@@ -1,12 +1,13 @@
 import { useMutation } from '@tanstack/react-query'
 import { Star } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { Link } from 'react-router'
+import { Link, useLocation, useViewTransitionState } from 'react-router'
 import type { Resource, ResourceSummary } from '../../../../shared/schemas/resource.ts'
 import { formatDate, TypeLabel, TYPES } from '../../components/types.tsx'
 import { useToast } from '../../components/ui.tsx'
 import { LANGUAGES } from '../../../../shared/languages.ts'
 import { api } from '../../lib/api.ts'
+import { queryClient, resourceQuery } from '../../lib/queries.ts'
 
 export function FavoriteButton({ resource }: { resource: Pick<Resource, 'id' | 'title' | 'isFavorite'> }) {
   const toast = useToast()
@@ -45,17 +46,31 @@ export function Tags({ tags }: { tags: string[] }) {
   )
 }
 
+/** Abre un recurso con su lomo creciendo hasta la portada; se precarga para que ya esté al llegar. */
+export function useOpenBook(id: string) {
+  const to = `/r/${id}`
+  const prefetch = () => void queryClient.prefetchQuery(resourceQuery(id))
+  return {
+    opening: useViewTransitionState(to),
+    link: { to, viewTransition: true, onPointerEnter: prefetch, onFocus: prefetch },
+  }
+}
+
 /** `actions` sustituye al botón de favorito. */
 export function ResourceRow({ resource: r, actions }: { resource: ResourceSummary; actions?: ReactNode }) {
+  const { opening, link } = useOpenBook(r.id)
+  // En Inicio el lomo que crece es el de la balda: dos elementos no pueden compartir nombre.
+  const isCover = useLocation().pathname !== '/' && opening
   const firstLine = r.type !== 'NOTE' && r.preview?.split('\n').find((line) => line.trim())
   return (
-    <li className="group hover:bg-sunken/60 relative flex items-start gap-2 py-3 pr-2 pl-5 transition-colors sm:pr-3">
+    <li className="group relative flex items-start gap-2 py-4 pl-6">
       <span
         aria-hidden
-        className={`absolute inset-y-2 left-1.5 w-1 rounded-sm transition-[width] group-hover:w-2 ${TYPES[r.type].spine}`}
+        style={{ viewTransitionName: isCover ? 'cover' : undefined }}
+        className={`absolute inset-y-0 left-0 w-2.5 origin-left transition-[scale] duration-200 ease-(--ease) group-focus-within:scale-x-160 group-hover:scale-x-160 ${TYPES[r.type].spine}`}
       />
-      <div className="min-w-0 flex-1">
-        <Link to={`/r/${r.id}`} className="font-medium break-words hover:underline">
+      <div className="min-w-0 flex-1 transition-[translate] duration-200 ease-(--ease) group-hover:translate-x-2">
+        <Link {...link} className="font-stretch-semi-condensed text-xl leading-snug font-bold break-words hover:underline">
           {r.title}
         </Link>
         {r.description && <p className="text-muted line-clamp-1 break-all">{r.description}</p>}
@@ -80,7 +95,7 @@ export function ResourceRow({ resource: r, actions }: { resource: ResourceSummar
 
 export function ResourceList({ children, label }: { children: ReactNode; label: string }) {
   return (
-    <ul aria-label={label} className="panel divide-line divide-y overflow-hidden">
+    <ul aria-label={label} className="border-ink divide-line divide-y border-t-4">
       {children}
     </ul>
   )

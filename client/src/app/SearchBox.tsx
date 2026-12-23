@@ -50,7 +50,7 @@ export function SearchBox() {
   return (
     <form
       role="search"
-      className="relative w-full max-w-lg"
+      className="relative w-full lg:max-w-64"
       onSubmit={(e) => {
         e.preventDefault()
         go(text)
@@ -69,7 +69,7 @@ export function SearchBox() {
         className="input h-9 pl-9 sm:pr-20"
       />
       {!text && (
-        <kbd className="text-muted pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 font-sans text-xs max-sm:hidden">
+        <kbd className="text-muted pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 font-sans text-xs max-sm:hidden lg:max-xl:hidden">
           {isMac ? '⌘ K' : 'Ctrl K'}
         </kbd>
       )}

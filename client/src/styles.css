@@ -1,50 +1,64 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/instrument-sans';
+@import '@fontsource-variable/archivo/wdth.css';
 @import '@fontsource-variable/jetbrains-mono';
 
 :root {
   color-scheme: light;
-  --page: #f4f6f8;
+  --page: #eff1f4;
   --surface: #ffffff;
-  --sunken: #eceff3;
-  --ink: #1a2330;
-  --muted: #566274;
-  --line: #d8dee6;
-  --control: #8592a3;
-  --accent: #0b6b6b;
+  --sunken: #e2e5ea;
+  --ink: #15171c;
+  --muted: #545b68;
+  --line: #d0d5dd;
+  --control: #7d8593;
+  --accent: #15171c;
   --accent-ink: #ffffff;
-  --accent-soft: #dcefee;
+  --accent-soft: #dde1e8;
   --danger: #b3261e;
-  --code: #3563c9;
-  --command: #2f7d44;
-  --note: #b0750a;
-  --config: #7c4fc0;
-  --bookmark: #c13f63;
+  /* Tipo de recurso como texto o icono (AA sobre el fondo)... */
+  --code: #2347d9;
+  --command: #0b7a4b;
+  --note: #855600;
+  --config: #6d3486;
+  --bookmark: #b02a5b;
+  /* ...y como tela de la cubierta. */
+  --code-cloth: #2347d9;
+  --config-cloth: #6d3486;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --page: #171c24;
-  --surface: #1e2530;
-  --sunken: #131820;
-  --ink: #e4e9f0;
-  --muted: #9ba8b9;
-  --line: #313b49;
-  --control: #6b798c;
-  --accent: #63c5be;
-  --accent-ink: #0d2423;
-  --accent-soft: #1d3b3e;
+  --page: #131418;
+  --surface: #1c1e24;
+  --sunken: #282b33;
+  --ink: #f1f2f5;
+  --muted: #a5acb9;
+  --line: #343842;
+  --control: #747c8b;
+  --accent: #f1f2f5;
+  --accent-ink: #15171c;
+  --accent-soft: #30343d;
   --danger: #ff9a90;
-  --code: #82a8ff;
-  --command: #74c98a;
-  --note: #e6b357;
-  --config: #bd9af0;
-  --bookmark: #f28aa6;
+  --code: #9db0ff;
+  --command: #5fcf9a;
+  --note: #f4b41a;
+  --config: #d5a4ea;
+  --bookmark: #f59ab5;
+  --code-cloth: #3557ea;
+  --config-cloth: #8146a0;
 }
 
 @theme inline {
-  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --radius-md: 3px;
+  --radius-lg: 3px;
+  --color-code-cloth: var(--code-cloth);
+  --color-command-cloth: #0b7a4b;
+  --color-note-cloth: #f4b41a;
+  --color-config-cloth: var(--config-cloth);
+  --color-bookmark-cloth: #f59ab5;
   --color-page: var(--page);
   --color-surface: var(--surface);
   --color-sunken: var(--sunken);
@@ -75,13 +89,17 @@
     @apply bg-page text-ink font-sans text-[15px] leading-normal antialiased;
   }
   h1 {
-    @apply text-2xl font-semibold tracking-tight text-balance;
+    @apply font-stretch-condensed text-[clamp(2.5rem,5.5vw,4.25rem)] leading-[0.95] font-extrabold tracking-[-0.02em] text-balance;
   }
   h2 {
-    @apply text-base font-semibold;
+    @apply font-stretch-condensed text-2xl leading-tight font-bold;
   }
   :focus-visible {
     @apply outline-accent outline-2 outline-offset-2;
+  }
+  ::selection {
+    background: #f4b41a;
+    color: #15171c;
   }
   button:not(:disabled),
   select {
@@ -95,12 +113,17 @@
       transition: none !important;
       animation: none !important;
     }
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
   }
 }
 
 @layer components {
   .btn {
-    @apply inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-md px-3 text-sm font-medium whitespace-nowrap transition-colors disabled:opacity-55;
+    @apply inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-md px-3 text-sm font-medium whitespace-nowrap transition-[translate,background-color] duration-200 ease-(--ease) hover:not-disabled:-translate-y-0.5 active:not-disabled:translate-y-0 disabled:opacity-55;
   }
   .btn-primary {
     @apply bg-accent text-accent-ink hover:not-disabled:bg-accent/88;
@@ -115,7 +138,7 @@
     @apply border-danger/50 text-danger hover:not-disabled:bg-danger/10 border;
   }
   .btn-icon {
-    @apply text-muted hover:not-disabled:bg-sunken hover:not-disabled:text-ink inline-flex size-9 shrink-0 items-center justify-center rounded-md transition-colors disabled:opacity-40;
+    @apply text-muted hover:not-disabled:bg-sunken hover:not-disabled:text-ink inline-flex size-9 shrink-0 items-center justify-center rounded-md transition-[translate,background-color] duration-200 ease-(--ease) hover:not-disabled:-translate-y-0.5 active:not-disabled:translate-y-0 disabled:opacity-40;
   }
   .input {
     @apply border-control bg-surface placeholder:text-muted aria-invalid:border-danger h-10 w-full rounded-md border px-3;
@@ -213,4 +236,143 @@
   from {
     visibility: hidden;
   }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    translate: 0 -1.5rem;
+  }
+}
+dialog[open] {
+  animation: settle 0.25s var(--ease);
+}
+
+/* Balda con libros. En móvil están tumbados y apilados; desde 768 px, de pie. */
+.bookcase {
+  border-bottom: 8px solid var(--ink);
+}
+.book {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 94%;
+  min-height: 3.25rem;
+  padding: 0.5rem 1rem;
+  border-radius: 3px 3px 0 0;
+  /* Junta entre dos libros del mismo color. */
+  box-shadow: inset 1px 1px rgb(0 0 0 / 0.3);
+  transition: translate 0.3s var(--ease);
+  animation: settle 0.45s var(--ease) backwards;
+  animation-delay: calc(var(--i) * 25ms);
+}
+.book:nth-child(3n + 2) {
+  width: 100%;
+}
+.book:nth-child(4n + 3) {
+  width: 86%;
+}
+@media (max-width: 767px) {
+  .book:nth-child(n + 9) {
+    display: none;
+  }
+  .book-title {
+    @apply line-clamp-2;
+  }
+}
+.book:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -6px;
+}
+.book-title {
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 768px) {
+  .bookcase {
+    display: flex;
+    align-items: flex-end;
+    height: clamp(17rem, 46vh, 26rem);
+  }
+  .book,
+  .book:nth-child(n) {
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: space-between;
+    width: auto;
+    min-width: 0;
+    max-width: 9rem;
+    height: 84%;
+    padding: 1rem 0;
+  }
+  .book:nth-child(3n + 2) {
+    height: 93%;
+    flex-grow: 1.25;
+  }
+  .book:nth-child(4n + 3) {
+    height: 76%;
+    flex-grow: 0.85;
+  }
+  .book:nth-child(5n + 4) {
+    height: 88%;
+  }
+  .book:is(:hover, :focus-visible, [data-active='true']) {
+    translate: 0 -1rem;
+  }
+  .book-title {
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    flex: 1;
+    min-height: 0;
+    max-width: 2lh;
+    margin-top: 1rem;
+    overflow: hidden;
+    font-size: clamp(1.1rem, 2vw, 1.85rem);
+  }
+}
+
+/* Letras sobre lomos: acceso y página 404. */
+.letters {
+  container-type: inline-size;
+  display: flex;
+  align-items: flex-end;
+  border-bottom: 10px solid var(--ink);
+}
+.letters > span {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  height: var(--h);
+  border-radius: 3px 3px 0 0;
+  font-stretch: 62%;
+  font-weight: 850;
+  font-size: 25cqw;
+  line-height: 0.95;
+  transition: translate 0.3s var(--ease);
+  animation: settle 0.5s var(--ease) backwards;
+  animation-delay: calc(var(--i) * 50ms);
+}
+.letters > span:hover {
+  translate: 0 -0.75rem;
+}
+
+/* El lomo pulsado crece hasta ser la portada del recurso. */
+::view-transition-group(cover) {
+  animation-duration: 0.45s;
+  animation-timing-function: var(--ease);
+}
+::view-transition-old(cover),
+::view-transition-new(cover) {
+  height: 100%;
+  overflow: clip;
+  object-fit: cover;
+  object-position: left top;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.2s;
 }

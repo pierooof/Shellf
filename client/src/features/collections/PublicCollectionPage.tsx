@@ -32,7 +32,7 @@ export function PublicCollectionPage() {
         ) : (
           <>
             <Spines types={data.items.map((i) => i.type)} />
-            <h1 className="mt-5 text-3xl break-words">{data.name}</h1>
+            <h1 className="mt-6 break-words">{data.name}</h1>
             {data.description && <p className="text-muted mt-2 max-w-[70ch] whitespace-pre-line">{data.description}</p>}
             <p className="text-muted mt-2 text-sm">Actualizada el {formatDate(data.updatedAt)}</p>
             <div className="mt-10 space-y-12">
@@ -51,10 +51,10 @@ export function PublicCollectionPage() {
 function Item({ item }: { item: PublicItem }) {
   return (
     <article>
-      <div className="relative mb-3 flex flex-wrap items-start justify-between gap-3 pl-4">
-        <span aria-hidden className={`absolute inset-y-1 left-0 w-1 rounded-sm ${TYPES[item.type].spine}`} />
+      <div className="relative mb-3 flex flex-wrap items-start justify-between gap-3 pl-6">
+        <span aria-hidden className={`absolute inset-y-0 left-0 w-2.5 ${TYPES[item.type].spine}`} />
         <div className="min-w-0 flex-1 basis-60">
-          <h2 className="text-lg break-words">{item.title}</h2>
+          <h2 className="break-words">{item.title}</h2>
           {item.description && <p className="text-muted whitespace-pre-line">{item.description}</p>}
           <p className="text-muted mt-1 flex flex-wrap gap-x-4 text-[13px]">
             <TypeLabel type={item.type} />
@@ -67,7 +67,7 @@ function Item({ item }: { item: PublicItem }) {
         {item.content !== null && <CopyButton text={item.content} className="btn-secondary" />}
       </div>
       {item.url && (
-        <a href={item.url} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-2 pl-4 break-all">
+        <a href={item.url} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-2 pl-6 break-all">
           <ExternalLink size={15} aria-hidden className="shrink-0" />
           {item.url}
         </a>
