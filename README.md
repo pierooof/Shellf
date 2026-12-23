@@ -2,6 +2,8 @@
 
 Biblioteca personal de conocimiento técnico: código, comandos, notas, configuraciones y enlaces, con búsqueda global y colecciones que se pueden compartir.
 
+Para aprender a usarla, lee el [tutorial](docs/TUTORIAL.md).
+
 El diseño, las decisiones y la API están en [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md).
 
 ## Desarrollo

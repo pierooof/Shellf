@@ -15,3 +15,11 @@ export async function changePassword(userId: string, sessionId: string, current:
   }
   await repo.updatePassword(userId, await hashPassword(next), sessionId)
 }
+
+export async function deleteAccount(userId: string, password: string) {
+  const user = await repo.findUser(userId)
+  if (!(await verifyPassword(password, user.passwordHash))) {
+    throw invalidField('password', 'La contraseña no es correcta')
+  }
+  await repo.deleteUser(userId)
+}

@@ -42,6 +42,7 @@ const general: Case[] = [
   ['get', '/me'],
   ['patch', '/me', { name: 'x' }],
   ['put', '/me/password', { currentPassword: 'x', newPassword: 'nueva-contraseña' }],
+  ['delete', '/me', { password: 'x' }],
   ['get', '/resources'],
   ['post', '/resources', snippet()],
   ['get', '/tags'],

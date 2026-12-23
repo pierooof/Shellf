@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, test } from 'vitest'
 import request from 'supertest'
 import { SignJWT } from 'jose'
 import { prisma } from '../../server/database/client.ts'
-import { app, client, mails, makeApp, ORIGIN, PASSWORD, resetDb, signUp } from './helpers.ts'
+import { app, bookmark, client, mails, makeApp, ORIGIN, PASSWORD, resetDb, signUp } from './helpers.ts'
 
 beforeEach(resetDb)
 
@@ -120,6 +120,29 @@ describe('perfil', () => {
       .expect(204)
     await agent.get('/api/me').expect(200)
     await other.get('/api/me').expect(401)
+  })
+
+  test('borrar la cuenta exige la contraseña y elimina solo los datos de su dueño', async () => {
+    const ana = await signUp()
+    const luis = await signUp('luis@example.com')
+    for (const agent of [ana, luis]) {
+      const { body: category } = await agent.post('/api/categories').send({ name: 'Docs' }).expect(201)
+      const { body: link } = await agent.post('/api/resources').send(bookmark({ categoryId: category.id })).expect(201)
+      const { body: shelf } = await agent.post('/api/collections').send({ name: 'Balda' }).expect(201)
+      await agent.post(`/api/collections/${shelf.id}/items`).send({ resourceId: link.id }).expect(204)
+    }
+
+    const wrong = await ana.delete('/api/me').send({ password: 'equivocada-1' }).expect(400)
+    expect(wrong.body.error.fields).toHaveProperty('password')
+    await ana.get('/api/me').expect(200)
+
+    await ana.delete('/api/me').send({ password: PASSWORD }).expect(204)
+    await ana.get('/api/me').expect(401)
+    await client().post('/api/auth/login').send({ email: 'ana@example.com', password: PASSWORD }).expect(401)
+    expect(await prisma.user.findMany({ select: { email: true } })).toEqual([{ email: 'luis@example.com' }])
+    const left = [prisma.resource.count(), prisma.collection.count(), prisma.category.count(), prisma.session.count()]
+    expect(await Promise.all(left)).toEqual([1, 1, 1, 1])
+    await signUp()
   })
 })
 

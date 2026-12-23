@@ -6,7 +6,7 @@ import type { User } from '../../../shared/schemas/auth.ts'
 import { Logo } from '../components/Logo.tsx'
 import { useToast } from '../components/ui.tsx'
 import { api } from '../lib/api.ts'
-import { meQuery, queryClient } from '../lib/queries.ts'
+import { forgetSession } from '../lib/queries.ts'
 import { SearchBox } from './SearchBox.tsx'
 import { ThemeToggle } from './theme.tsx'
 
@@ -22,11 +22,7 @@ function Sidebar({ user }: { user: User }) {
   const toast = useToast()
   const logout = useMutation({
     mutationFn: () => api.post('/auth/logout'),
-    onSuccess: () => {
-      // Primero la sesión, que saca de las vistas privadas; después, los datos que dejaron en caché.
-      queryClient.setQueryData(meQuery.queryKey, null)
-      queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== 'me' })
-    },
+    onSuccess: forgetSession,
     onError: (error) => toast(error.message),
   })
   return (

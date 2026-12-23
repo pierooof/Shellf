@@ -12,6 +12,7 @@ export const forgotPasswordSchema = z.object({ email })
 export const resetPasswordSchema = z.object({ token: z.string().min(1).max(100), password: newPassword })
 export const updateProfileSchema = z.object({ name })
 export const changePasswordSchema = z.object({ currentPassword: password, newPassword })
+export const deleteAccountSchema = z.object({ password })
 
 export type RegisterInput = z.infer<typeof registerSchema>
 export type LoginInput = z.infer<typeof loginSchema>

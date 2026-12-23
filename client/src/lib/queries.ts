@@ -36,6 +36,12 @@ export const meQuery = queryOptions({
   staleTime: Infinity,
 })
 
+/** Primero la sesión, que saca de las vistas privadas; después, los datos que dejaron en caché. */
+export function forgetSession() {
+  queryClient.setQueryData(meQuery.queryKey, null)
+  queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== 'me' })
+}
+
 export const useMe = () => useQuery(meQuery)
 export const useResources = (params: Record<string, string>) => {
   const query = new URLSearchParams(params).toString()

@@ -1,9 +1,10 @@
 import { useMutation } from '@tanstack/react-query'
-import { changePasswordSchema, updateProfileSchema, type User } from '../../../../shared/schemas/auth.ts'
-import { FormError, TextField, useTitle, useToast } from '../../components/ui.tsx'
+import { useState } from 'react'
+import { changePasswordSchema, deleteAccountSchema, updateProfileSchema, type User } from '../../../../shared/schemas/auth.ts'
+import { Dialog, FormError, TextField, useTitle, useToast } from '../../components/ui.tsx'
 import { api } from '../../lib/api.ts'
 import { useFormErrors } from '../../lib/forms.ts'
-import { meQuery, queryClient, useMe } from '../../lib/queries.ts'
+import { forgetSession, meQuery, queryClient, useMe } from '../../lib/queries.ts'
 
 export function ProfilePage() {
   useTitle('Perfil')
@@ -12,6 +13,7 @@ export function ProfilePage() {
       <h1 className="mb-6">Perfil</h1>
       <NameForm />
       <PasswordForm />
+      <DeleteAccount />
     </div>
   )
 }
@@ -91,5 +93,67 @@ function PasswordForm() {
         Cambiar contraseña
       </button>
     </form>
+  )
+}
+
+function DeleteAccount() {
+  const [open, setOpen] = useState(false)
+  return (
+    <section className="border-line mt-10 space-y-4 border-t pt-8">
+      <h2>Borrar cuenta</h2>
+      <p className="text-muted">Se borran tu cuenta y todo lo que has guardado. No se puede deshacer.</p>
+      <button type="button" className="btn btn-danger" onClick={() => setOpen(true)}>
+        Borrar cuenta
+      </button>
+      {open && <DeleteAccountDialog onClose={() => setOpen(false)} />}
+    </section>
+  )
+}
+
+function DeleteAccountDialog({ onClose }: { onClose: () => void }) {
+  const toast = useToast()
+  const { errors, validate, fail } = useFormErrors()
+  const remove = useMutation({
+    mutationFn: (input: object) => api.delete('/me', input),
+    onSuccess: () => {
+      forgetSession()
+      toast('Cuenta borrada')
+    },
+    onError: fail,
+  })
+  return (
+    <Dialog title="Borrar tu cuenta" onClose={onClose}>
+      <form
+        noValidate
+        className="space-y-4"
+        onSubmit={(e) => {
+          e.preventDefault()
+          const input = validate(deleteAccountSchema, Object.fromEntries(new FormData(e.currentTarget)))
+          if (input) remove.mutate(input)
+        }}
+      >
+        <p className="text-muted">
+          Perderás todos tus snippets, bookmarks y colecciones, y los enlaces que hayas compartido dejarán de funcionar.
+          Escribe tu contraseña para confirmarlo.
+        </p>
+        <FormError>{errors.form}</FormError>
+        <TextField
+          label="Contraseña"
+          name="password"
+          type="password"
+          autoComplete="current-password"
+          autoFocus
+          error={errors.password}
+        />
+        <div className="flex justify-end gap-2">
+          <button type="button" className="btn btn-ghost" onClick={onClose}>
+            Cancelar
+          </button>
+          <button className="btn btn-danger" disabled={remove.isPending}>
+            Borrar para siempre
+          </button>
+        </div>
+      </form>
+    </Dialog>
   )
 }

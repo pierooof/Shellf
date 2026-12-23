@@ -6,4 +6,5 @@ export const profileRoutes = (limit: number) =>
   Router()
     .get('/', controller.show)
     .patch('/', controller.update)
+    .delete('/', authLimiter(limit), controller.destroy)
     .put('/password', authLimiter(limit), controller.changePassword)

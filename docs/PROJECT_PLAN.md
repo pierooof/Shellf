@@ -16,7 +16,7 @@ Hay dos familias de recursos:
 - Ofrecer una interfaz rápida, sobria y manejable con teclado.
 - Poder desplegarse como una sola aplicación y una base de datos.
 
-**Fuera de alcance en esta versión:** OAuth, verificación de email, borrado de cuenta, equipos, importación y exportación, historial de versiones, archivos adjuntos y extensión de navegador.
+**Fuera de alcance en esta versión:** OAuth, verificación de email, equipos, importación y exportación, historial de versiones, archivos adjuntos y extensión de navegador.
 
 ## 3. Requisitos funcionales
 
@@ -24,7 +24,7 @@ Hay dos familias de recursos:
 |---|---|
 | RF-01 | Registro, inicio y cierre de sesión con email y contraseña |
 | RF-02 | Recuperación de contraseña por correo, con enlace de un solo uso |
-| RF-03 | Cambio de nombre y de contraseña desde el perfil |
+| RF-03 | Cambio de nombre y de contraseña, y borrado de la cuenta, desde el perfil |
 | RF-04 | Crear, ver, editar y borrar snippets con clase, lenguaje, descripción y etiquetas |
 | RF-05 | Copiar el contenido de un snippet |
 | RF-06 | Marcar cualquier recurso como favorito |
@@ -197,6 +197,7 @@ Todos cuelgan de `/api` y usan JSON. Salvo los marcados como públicos, exigen s
 | `POST /auth/reset-password` (público) | Fijar nueva contraseña | 204, 400 |
 | `GET /me`, `PATCH /me` | Ver y editar el perfil | 200 |
 | `PUT /me/password` | Cambiar contraseña y cerrar las demás sesiones | 204, 400 |
+| `DELETE /me` | Borrar la cuenta y todos sus datos; exige la contraseña | 204, 400 |
 | `GET /resources` | Listar, filtrar y buscar | 200 |
 | `POST /resources` | Crear snippet o bookmark | 201, 409 |
 | `GET`, `PATCH`, `DELETE /resources/:id` | Ver, editar y borrar | 200, 204, 404, 409 |
