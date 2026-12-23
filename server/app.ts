@@ -9,7 +9,9 @@ import { apiNotFound, errorHandler } from './middlewares/errors.ts'
 import { requireSameOrigin } from './middlewares/origin.ts'
 import { apiLimiter } from './middlewares/rateLimit.ts'
 import { authRoutes } from './modules/auth/auth.routes.ts'
+import { categoryRoutes } from './modules/categories/categories.routes.ts'
 import { profileRoutes } from './modules/profile/profile.routes.ts'
+import { resourceRoutes, tagRoutes } from './modules/resources/resources.routes.ts'
 
 const DIST = path.resolve(import.meta.dirname, '../dist')
 
@@ -52,6 +54,9 @@ export function createApp({ sendMail, authLimit = 10, apiLimit = 300 }: Options)
   })
   api.use('/auth', authRoutes(sendMail, authLimit))
   api.use('/me', requireAuth, profileRoutes(authLimit))
+  api.use('/resources', requireAuth, resourceRoutes)
+  api.use('/tags', requireAuth, tagRoutes)
+  api.use('/categories', requireAuth, categoryRoutes)
   api.use(apiNotFound)
   app.use('/api', api)
 
