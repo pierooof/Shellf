@@ -54,3 +54,32 @@ test('el tema elegido se conserva al recargar', async ({ page }) => {
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
 })
+
+test('el tema nuevo se extiende desde el botón', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.goto('/login')
+  const button = page.getByRole('button', { name: 'Usar tema oscuro' })
+  const { clip, x, y } = await button.evaluate(async (el: HTMLElement) => {
+    const box = el.getBoundingClientRect()
+    el.click()
+    let clip = 'none'
+    for (let frame = 0; frame < 60 && !clip.startsWith('circle'); frame++) {
+      await new Promise(requestAnimationFrame)
+      clip = getComputedStyle(document.documentElement, '::view-transition-new(root)').clipPath
+    }
+    return { clip, x: box.x + box.width / 2, y: box.y + box.height / 2 }
+  })
+  const [, cx, cy] = clip.match(/at ([\d.]+)px ([\d.]+)px/) ?? []
+  expect(Number(cx), clip).toBeCloseTo(x, 0)
+  expect(Number(cy), clip).toBeCloseTo(y, 0)
+})
+
+test('pulsar el tema dos veces seguidas vuelve al inicial', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.goto('/login')
+  await page.getByRole('button', { name: 'Usar tema oscuro' }).click()
+  // Sin esperar a que acabe la animación: el segundo clic debe llegar al botón.
+  await page.getByRole('button', { name: 'Usar tema claro' }).click({ force: true, timeout: 400 })
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+  await expect(page.locator('html')).not.toHaveAttribute('data-theme-changing')
+})

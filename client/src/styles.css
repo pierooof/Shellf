@@ -376,3 +376,36 @@ dialog[open] {
 ::view-transition-new(root) {
   animation-duration: 0.2s;
 }
+
+/* Cambio de tema: el nuevo se extiende en círculo desde el botón, sobre el anterior quieto. */
+@keyframes theme-spread {
+  from {
+    clip-path: circle(0 at var(--theme-x) var(--theme-y));
+  }
+  to {
+    clip-path: circle(hypot(100vw, 100lvh) at var(--theme-x) var(--theme-y));
+  }
+}
+@keyframes theme-icon {
+  from {
+    rotate: -120deg;
+    scale: 0.4;
+  }
+}
+:root[data-theme-changing] {
+  &::view-transition-old(root) {
+    animation: none;
+  }
+  &::view-transition-new(root) {
+    animation: theme-spread 0.6s ease-in-out;
+    mix-blend-mode: normal;
+  }
+  .theme-icon {
+    animation: theme-icon 0.6s var(--ease);
+  }
+  /* Todo cambia a la vez que el círculo: sin fundidos propios ni portada aparte. */
+  * {
+    transition: none !important;
+    view-transition-name: none !important;
+  }
+}

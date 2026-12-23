@@ -27,7 +27,7 @@
 - **Lomos en vertical de abajo arriba,** como se rotulan los libros en español.
 - **Forma:** radio de 3 px, como una tapa. La balda es una línea gruesa de tinta, y todo se apoya en ella.
 - **Móvil:** los libros se tumban y se apilan, con el título en horizontal.
-- **Curva única:** `cubic-bezier(.2,.8,.2,1)`; 200 ms en controles, 450 ms al abrir un libro.
+- **Curva única:** `cubic-bezier(.2,.8,.2,1)`; 200 ms en controles, 450 ms al abrir un libro. El cambio de tema es la excepción: un círculo que crece desde su botón en 600 ms con `ease-in-out`, para que se vea recorrer la pantalla.
 
 ## Decisiones
 
