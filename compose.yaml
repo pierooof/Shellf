@@ -1,0 +1,41 @@
+name: devvault
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: devvault
+      POSTGRES_PASSWORD: devvault
+      POSTGRES_DB: devvault
+    ports: ["127.0.0.1:5441:5432"]
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./docker/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devvault -d devvault_e2e"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ["127.0.0.1:1025:1025", "127.0.0.1:8025:8025"]
+
+  # Imagen de producción, para probarla en local: docker compose --profile app up --build
+  app:
+    build: .
+    profiles: [app]
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      NODE_ENV: production
+      APP_URL: http://localhost:3000
+      DATABASE_URL: postgresql://devvault:devvault@db:5432/devvault
+      JWT_SECRET: ${JWT_SECRET:?define JWT_SECRET en .env}
+      SMTP_URL: smtp://mailpit:1025
+      MAIL_FROM: DevVault <no-reply@devvault.local>
+      TRUST_PROXY: 0
+    ports: ["127.0.0.1:3000:3000"]
+
+volumes:
+  db-data:
