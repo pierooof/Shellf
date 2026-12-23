@@ -7,8 +7,10 @@ const schema = z
     APP_URL: z.url({ protocol: /^https?$/ }),
     DATABASE_URL: z.string().min(1),
     JWT_SECRET: z.string().min(32, 'debe tener al menos 32 caracteres'),
-    SMTP_URL: z.string().min(1),
+    RESEND_API_KEY: z.string().min(1).optional(),
+    SMTP_URL: z.string().min(1).optional(),
     MAIL_FROM: z.string().min(1),
+    CLIENT_IP_HEADER: z.string().min(1).optional(),
     TRUST_PROXY: z.coerce.number().int().min(0).default(0),
   })
   .refine(
@@ -18,6 +20,10 @@ const schema = z
     },
     { path: ['APP_URL'], message: 'debe usar https en producción' },
   )
+  .refine(({ RESEND_API_KEY, SMTP_URL }) => RESEND_API_KEY || SMTP_URL, {
+    path: ['RESEND_API_KEY'],
+    message: 'define RESEND_API_KEY o SMTP_URL para enviar correos',
+  })
 
 const result = schema.safeParse(process.env)
 if (!result.success) {

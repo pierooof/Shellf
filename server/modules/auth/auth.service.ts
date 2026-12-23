@@ -41,7 +41,7 @@ export async function forgotPassword(email: string, sendMail: SendMail) {
   // El token va en el fragmento para que no llegue a los registros de ningún servidor.
   await sendMail({
     to: user.email,
-    subject: 'Restablece tu contraseña de DevVault',
+    subject: 'Restablece tu contraseña de Shellf',
     text: `Hola, ${user.name}:\n\nAbre este enlace para elegir una contraseña nueva. Caduca en 30 minutos.\n\n${config.appOrigin}/reset-password#${token}\n\nSi no lo has pedido tú, ignora este mensaje.`,
   })
 }

@@ -1,8 +1,8 @@
-# DevVault: plan del proyecto
+# Shellf: plan del proyecto
 
 ## 1. Descripción del producto
 
-DevVault es una biblioteca personal de conocimiento técnico. Un desarrollador guarda en ella código, comandos de terminal, notas, configuraciones y enlaces a documentación. Después los organiza con etiquetas, categorías y colecciones, los encuentra desde un único buscador y publica las colecciones que quiera compartir.
+Shellf es una biblioteca personal de conocimiento técnico. Un desarrollador guarda en ella código, comandos de terminal, notas, configuraciones y enlaces a documentación. Después los organiza con etiquetas, categorías y colecciones, los encuentra desde un único buscador y publica las colecciones que quiera compartir.
 
 Hay dos familias de recursos:
 
@@ -53,12 +53,12 @@ Límites: 100.000 caracteres por snippet, 10 etiquetas por recurso, 100 elemento
 
 ## 5. Arquitectura
 
-DevVault es un monolito modular. Express sirve la API en `/api` y, en producción, el frontend ya compilado. Navegador y API comparten origen, por lo que no se necesita CORS.
+Shellf es un monolito modular. Express sirve la API en `/api` y, en producción, el frontend ya compilado. Navegador y API comparten origen, por lo que no se necesita CORS.
 
 ```mermaid
 flowchart LR
   B[Navegador<br/>React + TanStack Query] -->|HTTPS, cookie HttpOnly| E
-  subgraph E[Contenedor DevVault]
+  subgraph E[Contenedor Shellf]
     M[Middlewares<br/>helmet, límites, origen, sesión] --> R[Routes]
     R --> C[Controllers]
     C --> S[Services]
@@ -66,7 +66,7 @@ flowchart LR
     ST[Frontend compilado]
   end
   P -->|Prisma| D[(PostgreSQL)]
-  S -->|SMTP| X[Correo]
+  S -->|SMTP o API HTTP| X[Correo]
 ```
 
 | Capa | Responsabilidad | No hace |
@@ -327,9 +327,11 @@ Debe ejecutarse **una sola instancia** mientras los límites de peticiones se gu
 | `APP_URL` | Sí | URL pública. En producción debe ser HTTPS, salvo en `localhost` |
 | `DATABASE_URL` | Sí | Conexión a PostgreSQL |
 | `JWT_SECRET` | Sí | Clave de firma, mínimo 32 caracteres |
-| `SMTP_URL` | Sí | Servidor de correo, por ejemplo `smtps://usuario:clave@host` |
+| `RESEND_API_KEY` | Una de las dos | Clave de Resend, que envía por HTTPS; tiene prioridad sobre SMTP |
+| `SMTP_URL` | Una de las dos | Servidor de correo, por ejemplo `smtps://usuario:clave@host` |
 | `MAIL_FROM` | Sí | Remitente de los correos |
 | `TRUST_PROXY` | No | Número de proxies inversos; 0 por defecto |
+| `CLIENT_IP_HEADER` | No | Cabecera con la IP del visitante que garantiza el hosting; en Railway, `x-real-ip`. Tiene prioridad sobre `TRUST_PROXY` |
 
 La app valida las variables al arrancar y se detiene con un mensaje claro si falta alguna.
 
@@ -338,7 +340,7 @@ La app valida las variables al arrancar y se detiene con un mensaje claro si fal
 | Riesgo | Impacto | Mitigación |
 |---|---|---|
 | Publicar secretos en una colección | Alto | Privada por defecto; confirmación con aviso antes de publicar; retirada inmediata |
-| Guardar credenciales en snippets | Alto | El contenido no se cifra en la aplicación. DevVault no es un gestor de secretos y la interfaz lo advierte |
+| Guardar credenciales en snippets | Alto | El contenido no se cifra en la aplicación. Shellf no es un gestor de secretos y la interfaz lo advierte |
 | `TRUST_PROXY` mal configurado | Medio | Límites por IP erróneos; documentado y con valor seguro por defecto |
 | El límite por email permite bloquear el acceso a una cuenta ajena | Bajo | Dura 15 minutos como máximo y no afecta a las sesiones abiertas ni a la recuperación |
 | Correo mal configurado | Medio | El fallo se registra; el usuario no recibe el enlace |

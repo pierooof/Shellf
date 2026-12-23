@@ -236,7 +236,7 @@ function ResourceForm({ resource, initialType }: { resource?: Resource; initialT
 
       {!isBookmark && (
         <p className="text-muted text-sm">
-          DevVault no cifra el contenido. Guarda contraseñas y claves en un gestor de secretos.
+          Shellf no cifra el contenido. Guarda contraseñas y claves en un gestor de secretos.
         </p>
       )}
       <div className="border-line flex gap-2 border-t pt-5">

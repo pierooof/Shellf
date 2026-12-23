@@ -6,7 +6,7 @@ import { createCategory } from '../server/modules/categories/categories.service.
 import { createResource, updateResource } from '../server/modules/resources/resources.service.ts'
 import { createResourceSchema, type CreateResourceInput } from '../shared/schemas/resource.ts'
 
-const DEMO = { email: 'demo@devvault.local', name: 'Demo', password: 'devvault-demo' }
+const DEMO = { email: 'demo@shellf.local', name: 'Demo', password: 'shellf-demo' }
 
 if (config.NODE_ENV === 'production') throw new Error('Los datos de ejemplo son solo para desarrollo.')
 

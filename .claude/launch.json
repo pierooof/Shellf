@@ -1,6 +1,6 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "devvault", "runtimeExecutable": "pnpm", "runtimeArgs": ["dev"], "port": 5173 }
+    { "name": "shellf", "runtimeExecutable": "pnpm", "runtimeArgs": ["dev"], "port": 5173 }
   ]
 }

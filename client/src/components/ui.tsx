@@ -13,7 +13,7 @@ import {
 
 export function useTitle(title: string) {
   useEffect(() => {
-    document.title = `${title} | DevVault`
+    document.title = `${title} | Shellf`
   }, [title])
 }
 

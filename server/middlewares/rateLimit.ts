@@ -1,11 +1,17 @@
+import type { Request } from 'express'
 import { ipKeyGenerator, rateLimit, type Options } from 'express-rate-limit'
+import { config } from '../config.ts'
 import { AppError } from '../lib/errors.ts'
+
+const clientIp = (req: Request) =>
+  ipKeyGenerator((config.CLIENT_IP_HEADER && req.get(config.CLIENT_IP_HEADER)) || req.ip || '')
 
 // shortcut: contadores en memoria, válidos para una sola instancia; pasar a Redis si hay más.
 const limiter = (options: Partial<Options>) =>
   rateLimit({
     standardHeaders: 'draft-8',
     legacyHeaders: false,
+    keyGenerator: clientIp,
     handler: () => {
       throw new AppError(429, 'RATE_LIMITED', 'Demasiados intentos. Espera unos minutos.')
     },
@@ -22,7 +28,7 @@ export const authLimiter = (limit: number) => [
     limit,
     keyGenerator: (req) => {
       const email: unknown = req.body?.email
-      return typeof email === 'string' ? `email:${email.trim().toLowerCase()}` : ipKeyGenerator(req.ip ?? '')
+      return typeof email === 'string' ? `email:${email.trim().toLowerCase()}` : clientIp(req)
     },
   }),
 ]

@@ -22,10 +22,10 @@ export default defineConfig({
       NODE_ENV: 'production',
       PORT: String(PORT),
       APP_URL: url,
-      DATABASE_URL: 'postgresql://devvault:devvault@localhost:5441/devvault_e2e',
+      DATABASE_URL: 'postgresql://shellf:shellf@localhost:5441/shellf_e2e',
       JWT_SECRET: 'secreto-de-e2e-con-mas-de-32-caracteres',
       SMTP_URL: 'smtp://localhost:1025',
-      MAIL_FROM: 'DevVault <e2e@devvault.local>',
+      MAIL_FROM: 'Shellf <e2e@shellf.local>',
     },
   },
 })

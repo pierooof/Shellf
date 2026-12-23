@@ -80,7 +80,7 @@ describe('sesión', () => {
       .setSubject(session.userId)
       .setExpirationTime('1h')
       .sign(new TextEncoder().encode('otra-clave-distinta-de-32-caracteres!!'))
-    await request(app).get('/api/me').set('Cookie', `devvault_session=${forged}`).expect(401)
+    await request(app).get('/api/me').set('Cookie', `shellf_session=${forged}`).expect(401)
   })
 })
 

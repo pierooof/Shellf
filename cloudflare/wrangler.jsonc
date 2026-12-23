@@ -1,0 +1,8 @@
+{
+  "name": "shellf",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-23",
+  "workers_dev": false,
+  "routes": [{ "pattern": "shellf.pierooof.dev", "custom_domain": true }],
+  "observability": { "enabled": true, "traces": { "enabled": true } }
+}

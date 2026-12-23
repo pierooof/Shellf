@@ -13,7 +13,7 @@ export default defineConfig({
       APP_URL: 'http://localhost:5173',
       JWT_SECRET: 'secreto-de-test-con-mas-de-32-caracteres',
       SMTP_URL: 'smtp://localhost:1025',
-      MAIL_FROM: 'test@devvault.local',
+      MAIL_FROM: 'test@shellf.local',
     },
   },
 })

@@ -13,7 +13,7 @@ declare global {
   }
 }
 
-const COOKIE = config.isHttps ? '__Host-devvault_session' : 'devvault_session'
+const COOKIE = config.isHttps ? '__Host-shellf_session' : 'shellf_session'
 const options: CookieOptions = { httpOnly: true, sameSite: 'lax', secure: config.isHttps, path: '/' }
 
 export async function setSessionCookie(res: Response, session: { id: string; userId: string; expiresAt: Date }) {

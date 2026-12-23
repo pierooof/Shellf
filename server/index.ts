@@ -5,7 +5,7 @@ import { sendMail } from './lib/mailer.ts'
 
 const server = createApp({ sendMail }).listen(config.PORT, (error) => {
   if (error) throw error
-  console.log(`DevVault escuchando en el puerto ${config.PORT}`)
+  console.log(`Shellf escuchando en el puerto ${config.PORT}`)
 })
 
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {

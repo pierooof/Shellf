@@ -1,1 +1,1 @@
-CREATE DATABASE devvault_e2e;
+CREATE DATABASE shellf_e2e;
