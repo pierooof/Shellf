@@ -1,5 +1,8 @@
 import { z } from 'zod'
 
+/** Valor de .env.example: es público, así que no protege nada fuera del equipo de desarrollo. */
+const EXAMPLE_JWT_SECRET = 'solo-para-desarrollo-cambia-este-valor-ya'
+
 const schema = z
   .object({
     NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
@@ -19,6 +22,11 @@ const schema = z
       return NODE_ENV !== 'production' || protocol === 'https:' || hostname === 'localhost'
     },
     { path: ['APP_URL'], message: 'debe usar https en producción' },
+  )
+  .refine(
+    ({ NODE_ENV, APP_URL, JWT_SECRET }) =>
+      NODE_ENV !== 'production' || JWT_SECRET !== EXAMPLE_JWT_SECRET || new URL(APP_URL).hostname === 'localhost',
+    { path: ['JWT_SECRET'], message: 'es el valor de ejemplo; genera uno con: openssl rand -base64 48' },
   )
   .refine(({ RESEND_API_KEY, SMTP_URL }) => RESEND_API_KEY || SMTP_URL, {
     path: ['RESEND_API_KEY'],

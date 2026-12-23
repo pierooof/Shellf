@@ -327,7 +327,7 @@ Debe ejecutarse **una sola instancia** mientras los límites de peticiones se gu
 | `PORT` | No | Puerto HTTP; 3000 por defecto |
 | `APP_URL` | Sí | URL pública. En producción debe ser HTTPS, salvo en `localhost` |
 | `DATABASE_URL` | Sí | Conexión a PostgreSQL |
-| `JWT_SECRET` | Sí | Clave de firma, mínimo 32 caracteres |
+| `JWT_SECRET` | Sí | Clave de firma, mínimo 32 caracteres. En producción se rechaza el valor de `.env.example`, salvo en `localhost` |
 | `RESEND_API_KEY` | Una de las dos | Clave de Resend, que envía por HTTPS; tiene prioridad sobre SMTP |
 | `SMTP_URL` | Una de las dos | Servidor de correo, por ejemplo `smtps://usuario:clave@host` |
 | `MAIL_FROM` | Sí | Remitente de los correos |
