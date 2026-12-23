@@ -1,0 +1,216 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/instrument-sans';
+@import '@fontsource-variable/jetbrains-mono';
+
+:root {
+  color-scheme: light;
+  --page: #f4f6f8;
+  --surface: #ffffff;
+  --sunken: #eceff3;
+  --ink: #1a2330;
+  --muted: #566274;
+  --line: #d8dee6;
+  --control: #8592a3;
+  --accent: #0b6b6b;
+  --accent-ink: #ffffff;
+  --accent-soft: #dcefee;
+  --danger: #b3261e;
+  --code: #3563c9;
+  --command: #2f7d44;
+  --note: #b0750a;
+  --config: #7c4fc0;
+  --bookmark: #c13f63;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #171c24;
+  --surface: #1e2530;
+  --sunken: #131820;
+  --ink: #e4e9f0;
+  --muted: #9ba8b9;
+  --line: #313b49;
+  --control: #6b798c;
+  --accent: #63c5be;
+  --accent-ink: #0d2423;
+  --accent-soft: #1d3b3e;
+  --danger: #ff9a90;
+  --code: #82a8ff;
+  --command: #74c98a;
+  --note: #e6b357;
+  --config: #bd9af0;
+  --bookmark: #f28aa6;
+}
+
+@theme inline {
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-code: var(--code);
+  --color-command: var(--command);
+  --color-note: var(--note);
+  --color-config: var(--config);
+  --color-bookmark: var(--bookmark);
+}
+
+@layer base {
+  /* Sin ligaduras: en el código se ven los caracteres reales (=>, --, !=). */
+  .font-mono,
+  .cm-scroller,
+  code,
+  pre {
+    font-variant-ligatures: none;
+  }
+  body {
+    @apply bg-page text-ink font-sans text-[15px] leading-normal antialiased;
+  }
+  h1 {
+    @apply text-2xl font-semibold tracking-tight text-balance;
+  }
+  h2 {
+    @apply text-base font-semibold;
+  }
+  :focus-visible {
+    @apply outline-accent outline-2 outline-offset-2;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+  dialog::backdrop {
+    background: rgb(10 15 22 / 0.5);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-md px-3 text-sm font-medium whitespace-nowrap transition-colors disabled:opacity-55;
+  }
+  .btn-primary {
+    @apply bg-accent text-accent-ink hover:not-disabled:bg-accent/88;
+  }
+  .btn-secondary {
+    @apply border-control/60 bg-surface hover:not-disabled:bg-sunken border;
+  }
+  .btn-ghost {
+    @apply text-muted hover:not-disabled:bg-sunken hover:not-disabled:text-ink;
+  }
+  .btn-danger {
+    @apply border-danger/50 text-danger hover:not-disabled:bg-danger/10 border;
+  }
+  .btn-icon {
+    @apply text-muted hover:not-disabled:bg-sunken hover:not-disabled:text-ink inline-flex size-9 shrink-0 items-center justify-center rounded-md transition-colors disabled:opacity-40;
+  }
+  .input {
+    @apply border-control bg-surface placeholder:text-muted aria-invalid:border-danger h-10 w-full rounded-md border px-3;
+  }
+  textarea.input {
+    @apply h-auto py-2;
+  }
+  .panel {
+    @apply border-line bg-surface rounded-lg border;
+  }
+  .link,
+  .prose a {
+    @apply text-accent underline decoration-from-font underline-offset-3 hover:decoration-2;
+  }
+}
+
+/* CodeMirror: un único tema que sigue las variables de color. */
+.code {
+  @apply border-line bg-surface overflow-hidden rounded-lg border;
+}
+.code-editable {
+  @apply border-control focus-within:outline-accent focus-within:outline-2 focus-within:outline-offset-1;
+}
+.code .cm-editor {
+  background: transparent;
+  color: var(--ink);
+  font-size: 13.5px;
+}
+.code .cm-editor.cm-focused {
+  outline: none;
+}
+.code .cm-scroller {
+  font-family: var(--font-mono);
+  line-height: 1.65;
+}
+.code .cm-gutters {
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+}
+.code .cm-activeLine,
+.code .cm-activeLineGutter {
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+.code .cm-cursor {
+  border-left-color: var(--ink);
+}
+.code .cm-editor .cm-selectionBackground,
+.code .cm-editor.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground {
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+}
+
+.prose {
+  @apply max-w-[70ch] leading-relaxed break-words;
+}
+.prose > * + * {
+  @apply mt-4;
+}
+.prose :is(h1, h2, h3, h4) {
+  @apply mt-8 text-lg font-semibold;
+}
+.prose h1 {
+  @apply text-xl;
+}
+.prose > :first-child {
+  @apply mt-0;
+}
+.prose ul {
+  @apply list-disc space-y-1 pl-5;
+}
+.prose ol {
+  @apply list-decimal space-y-1 pl-5;
+}
+.prose code {
+  @apply bg-sunken rounded px-1 py-0.5 font-mono text-[0.88em];
+}
+.prose pre {
+  @apply bg-sunken overflow-x-auto rounded-md p-3;
+}
+.prose pre code {
+  @apply bg-transparent p-0;
+}
+.prose blockquote {
+  @apply border-control text-muted border-l-2 pl-4;
+}
+.prose table {
+  @apply block overflow-x-auto;
+}
+.prose :is(th, td) {
+  @apply border-line border px-3 py-1.5 text-left;
+}
+
+/* Los avisos de carga solo aparecen si la espera se nota. */
+@keyframes appear {
+  from {
+    visibility: hidden;
+  }
+}

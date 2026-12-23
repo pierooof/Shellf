@@ -5,6 +5,7 @@ import {
   orderItemsSchema,
   updateCollectionSchema,
 } from '../../../shared/schemas/collection.ts'
+import { notFound } from '../../lib/errors.ts'
 import { parse, parseId } from '../../middlewares/validate.ts'
 import * as service from './collections.service.ts'
 
@@ -48,5 +49,7 @@ export const orderItems: RequestHandler = async (req, res) => {
 }
 
 export const showPublic: RequestHandler = async (req, res) => {
-  res.json(await service.getPublicCollection(String(req.params.shareId)))
+  const shareId = String(req.params.shareId)
+  if (!/^[\w-]+$/.test(shareId)) throw notFound('Colección no encontrada')
+  res.json(await service.getPublicCollection(shareId))
 }

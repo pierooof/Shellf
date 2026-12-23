@@ -18,7 +18,7 @@ const toCollection = (c: Stored) => ({
   description: c.description,
   visibility: c.visibility,
   shareId: c.shareId,
-  count: c._count.items,
+  types: c.items.map((i) => i.resource.type),
   updatedAt: c.updatedAt,
 })
 const missing = () => notFound('Colección no encontrada')

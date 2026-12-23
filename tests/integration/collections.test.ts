@@ -27,7 +27,7 @@ test('nace privada y sin enlace; se edita, se lista y se borra sin borrar sus re
   const resourceId = await addResource(snippet())
   await ana.patch(`/api/collections/${id}`).send({ name: 'Inicio' }).expect(200)
   expect((await ana.get('/api/collections')).body).toEqual([
-    expect.objectContaining({ id, name: 'Inicio', visibility: 'PRIVATE', shareId: null, count: 1 }),
+    expect.objectContaining({ id, name: 'Inicio', visibility: 'PRIVATE', shareId: null, types: ['CODE'] }),
   ])
   await ana.delete(`/api/collections/${id}`).expect(204)
   await ana.get(`/api/collections/${id}`).expect(404)

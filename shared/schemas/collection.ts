@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { Resource, ResourceSummary } from './resource.ts'
+import type { Resource, ResourceSummary, ResourceType } from './resource.ts'
 
 export const MAX_COLLECTION_ITEMS = 100
 
@@ -22,7 +22,8 @@ export type CollectionSummary = {
   description: string
   visibility: 'PRIVATE' | 'PUBLIC'
   shareId: string | null
-  count: number
+  /** Tipo de cada elemento, en orden. */
+  types: ResourceType[]
   updatedAt: string
 }
 export type Collection = CollectionSummary & { items: ResourceSummary[] }

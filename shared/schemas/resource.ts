@@ -64,7 +64,11 @@ export const updateResourceSchema = z
 const commaList = z.string().transform((v) => v.split(',').filter(Boolean))
 
 export const listResourcesSchema = z.object({
-  q: z.string().trim().max(200).default(''),
+  q: z
+    .string()
+    .transform((v) => v.replaceAll('\0', ''))
+    .pipe(z.string().trim().max(200))
+    .default(''),
   type: commaList.pipe(z.array(z.enum(RESOURCE_TYPES))).default([]),
   tag: commaList.pipe(z.array(tagSchema).max(10)).default([]),
   language: language.optional(),

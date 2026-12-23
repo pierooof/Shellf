@@ -16,6 +16,9 @@ import { resourceRoutes, tagRoutes } from './modules/resources/resources.routes.
 
 const DIST = path.resolve(import.meta.dirname, '../dist')
 
+// PostgreSQL no admite el carácter nulo en columnas de texto.
+const stripNull = (_key: string, value: unknown) => (typeof value === 'string' ? value.replaceAll('\0', '') : value)
+
 type Options = { sendMail: SendMail; authLimit?: number; apiLimit?: number }
 
 export function createApp({ sendMail, authLimit = 10, apiLimit = 300 }: Options) {
@@ -48,7 +51,7 @@ export function createApp({ sendMail, authLimit = 10, apiLimit = 300 }: Options)
       res.status(503).json({ status: 'error' })
     }
   })
-  api.use(apiLimiter(apiLimit), requireSameOrigin, express.json({ limit: '1mb' }))
+  api.use(apiLimiter(apiLimit), requireSameOrigin, express.json({ limit: '1mb', reviver: stripNull }))
   api.use((_req, res, next) => {
     res.set('Cache-Control', 'no-store')
     next()

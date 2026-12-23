@@ -1,16 +1,18 @@
 import type { Prisma } from '../../../generated/prisma/client.ts'
 import { prisma } from '../../database/client.ts'
 
-const count = { _count: { select: { items: true } } } as const
+const withTypes = {
+  items: { select: { resource: { select: { type: true } } }, orderBy: { position: 'asc' } },
+} satisfies Prisma.CollectionInclude
 
 export const listCollections = (userId: string) =>
-  prisma.collection.findMany({ where: { userId }, include: count, orderBy: { updatedAt: 'desc' } })
+  prisma.collection.findMany({ where: { userId }, include: withTypes, orderBy: { updatedAt: 'desc' } })
 export const findCollection = (userId: string, id: string) =>
-  prisma.collection.findFirst({ where: { id, userId }, include: count })
+  prisma.collection.findFirst({ where: { id, userId }, include: withTypes })
 export const createCollection = (userId: string, data: { name: string; description: string }) =>
-  prisma.collection.create({ data: { ...data, userId }, include: count })
+  prisma.collection.create({ data: { ...data, userId }, include: withTypes })
 export const updateCollection = (userId: string, id: string, data: Prisma.CollectionUpdateInput) =>
-  prisma.collection.update({ where: { id, userId }, data, include: count })
+  prisma.collection.update({ where: { id, userId }, data, include: withTypes })
 export const deleteCollection = (userId: string, id: string) => prisma.collection.deleteMany({ where: { id, userId } })
 
 export const findPublicCollection = (shareId: string) =>
@@ -29,7 +31,7 @@ export const findPublicCollection = (shareId: string) =>
  * añadir y ordenar a la vez no se pisen. Falla con P2025 si no existe o es de otro usuario.
  */
 const lock = (tx: Prisma.TransactionClient, userId: string, id: string) =>
-  tx.collection.update({ where: { id, userId }, data: { updatedAt: new Date() }, include: count })
+  tx.collection.update({ where: { id, userId }, data: { updatedAt: new Date() }, include: withTypes })
 
 export type AddResult = 'added' | 'full' | 'resource-not-found'
 
@@ -39,7 +41,7 @@ export const addItem = (userId: string, collectionId: string, resourceId: string
     if (!(await tx.resource.findFirst({ where: { id: resourceId, userId }, select: { id: true } }))) {
       return 'resource-not-found'
     }
-    if (collection._count.items >= max) return 'full'
+    if (collection.items.length >= max) return 'full'
     const last = await tx.collectionItem.aggregate({ where: { collectionId }, _max: { position: true } })
     await tx.collectionItem.create({ data: { collectionId, resourceId, position: (last._max.position ?? -1) + 1 } })
     return 'added'

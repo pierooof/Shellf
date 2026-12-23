@@ -85,3 +85,10 @@ test('un id con formato imposible da 404, no 500', async () => {
   await ana.get('/api/resources/1%27--').expect(404)
   await request(app).get('/api/public/collections/x').expect(404)
 })
+
+test('los caracteres nulos, que PostgreSQL no admite, no provocan un 500', async () => {
+  const res = await ana.post('/api/resources').send(snippet({ title: 'a\0b', content: 'x\0y' })).expect(201)
+  expect(res.body).toMatchObject({ title: 'ab', content: 'xy' })
+  await ana.get('/api/resources?q=%00').expect(200)
+  await request(app).get('/api/public/collections/a%00').expect(404)
+})

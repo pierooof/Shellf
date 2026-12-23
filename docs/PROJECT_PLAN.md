@@ -340,6 +340,7 @@ La app valida las variables al arrancar y se detiene con un mensaje claro si fal
 | Publicar secretos en una colección | Alto | Privada por defecto; confirmación con aviso antes de publicar; retirada inmediata |
 | Guardar credenciales en snippets | Alto | El contenido no se cifra en la aplicación. DevVault no es un gestor de secretos y la interfaz lo advierte |
 | `TRUST_PROXY` mal configurado | Medio | Límites por IP erróneos; documentado y con valor seguro por defecto |
+| El límite por email permite bloquear el acceso a una cuenta ajena | Bajo | Dura 15 minutos como máximo y no afecta a las sesiones abiertas ni a la recuperación |
 | Correo mal configurado | Medio | El fallo se registra; el usuario no recibe el enlace |
 | Crecimiento de la búsqueda | Bajo | Umbral y siguiente paso definidos en el apartado 12 |
 | El registro revela si un email existe | Bajo | Límite de peticiones; eliminarlo exige verificación por correo |
@@ -386,18 +387,18 @@ La app valida las variables al arrancar y se detiene con un mensaje claro si fal
 
 ## 20. Criterios de aceptación
 
-- [ ] Un usuario puede registrarse, salir, volver a entrar y recuperar su contraseña.
-- [ ] Tras cerrar sesión o cambiar la contraseña, un token copiado antes deja de funcionar.
-- [ ] Se pueden crear, editar, copiar, marcar y borrar snippets de las cuatro clases.
-- [ ] Guardar un enlace repetido no lo duplica y lleva al existente.
-- [ ] Buscar `useEffect` encuentra un snippet que contiene `React.useEffect(`.
-- [ ] Los filtros se combinan y se conservan al recargar o compartir la URL.
-- [ ] El orden de una colección se conserva.
-- [ ] Una colección pública se ve sin sesión; al hacerla privada, el enlace responde 404 y no revive.
-- [ ] Ningún usuario puede leer ni modificar datos de otro.
-- [ ] El HTML o JavaScript guardado se muestra como texto y no se ejecuta.
-- [ ] La app se usa por completo desde un móvil y con teclado, en ambos temas.
-- [ ] Todos los tests pasan y la imagen Docker arranca con una base de datos vacía.
+- [x] Un usuario puede registrarse, salir, volver a entrar y recuperar su contraseña.
+- [x] Tras cerrar sesión o cambiar la contraseña, un token copiado antes deja de funcionar.
+- [x] Se pueden crear, editar, copiar, marcar y borrar snippets de las cuatro clases.
+- [x] Guardar un enlace repetido no lo duplica y lleva al existente.
+- [x] Buscar `useEffect` encuentra un snippet que contiene `React.useEffect(`.
+- [x] Los filtros se combinan y se conservan al recargar o compartir la URL.
+- [x] El orden de una colección se conserva.
+- [x] Una colección pública se ve sin sesión; al hacerla privada, el enlace responde 404 y no revive.
+- [x] Ningún usuario puede leer ni modificar datos de otro.
+- [x] El HTML o JavaScript guardado se muestra como texto y no se ejecuta.
+- [x] La app se usa por completo desde un móvil y con teclado, en ambos temas.
+- [x] Todos los tests pasan y la imagen Docker arranca con una base de datos vacía.
 
 ## 21. Explicación del alcance
 
