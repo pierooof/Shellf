@@ -49,7 +49,7 @@ Hay dos familias de recursos:
 | RNF-05 | Mantenibilidad | Tipado estricto y una sola definición por regla de validación |
 | RNF-06 | Operación | Un contenedor de aplicación, migraciones automáticas y health check |
 
-Límites: 200.000 caracteres por snippet, 10 etiquetas por recurso, 200 elementos por colección y 100 resultados por página.
+Límites: 100.000 caracteres por snippet, 10 etiquetas por recurso, 100 elementos por colección y 100 resultados por página.
 
 ## 5. Arquitectura
 
@@ -80,7 +80,7 @@ flowchart LR
 ## 6. Estructura de carpetas
 
 ```text
-docker/                 SQL que crea las bases de datos de test
+docker/                 SQL que crea la base de datos de los tests E2E
 docs/PROJECT_PLAN.md
 prisma/                 schema.prisma, migrations/, seed.ts
 shared/schemas/         auth, resource, collection

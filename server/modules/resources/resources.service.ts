@@ -21,6 +21,7 @@ const toBase = (r: Base) => ({
   createdAt: r.createdAt,
   updatedAt: r.updatedAt,
 })
+export const toSummary = ({ preview, ...r }: Base & { preview: string | null }) => ({ ...toBase(r), preview })
 const toDetail = (r: Stored) => ({
   ...toBase(r),
   content: r.content,
@@ -31,7 +32,7 @@ export async function listResources(userId: string, filters: ListResources) {
   const terms = [...new Set(filters.q.split(/\s+/).filter(Boolean))].slice(0, 8)
   const { items, total } = await repo.searchResources(userId, filters, terms)
   return {
-    items: items.map(({ preview, ...r }) => ({ ...toBase(r), preview })),
+    items: items.map(toSummary),
     total,
     page: filters.page,
     limit: filters.limit,

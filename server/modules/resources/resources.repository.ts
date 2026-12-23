@@ -72,6 +72,32 @@ const contains = (column: Prisma.Sql, term: string) => sql`strpos(lower(${column
 const tagMatch = (condition: Prisma.Sql) => sql`EXISTS (
   SELECT 1 FROM "_ResourceToTag" rt JOIN "Tag" t ON t."id" = rt."B" WHERE rt."A" = r."id" AND ${condition})`
 
+type PreviewRow = { id: string; preview: string | null }
+
+/** Completa las filas con sus relaciones y conserva su orden. */
+async function hydrate(userId: string, rows: PreviewRow[]) {
+  const found = await prisma.resource.findMany({
+    where: { userId, id: { in: rows.map((r) => r.id) } },
+    omit: { content: true },
+    include: { category, tags },
+  })
+  const byId = new Map(found.map((r) => [r.id, r]))
+  return rows.flatMap(({ id, preview }) => {
+    const resource = byId.get(id)
+    return resource ? [{ ...resource, preview }] : []
+  })
+}
+
+const preview = sql`left(r."content", 400) AS "preview"`
+
+export async function listCollectionResources(userId: string, collectionId: string) {
+  const rows = await prisma.$queryRaw<PreviewRow[]>`
+    SELECT r."id", ${preview} FROM "CollectionItem" i JOIN "Resource" r ON r."id" = i."resourceId"
+    WHERE i."collectionId" = ${collectionId}::uuid AND r."userId" = ${userId}::uuid
+    ORDER BY i."position"`
+  return hydrate(userId, rows)
+}
+
 /**
  * shortcut: recorre todos los recursos del usuario comparando subcadenas; añadir un índice
  * GIN de pg_trgm si alguien supera unos 10.000 recursos.
@@ -109,22 +135,12 @@ export async function searchResources(userId: string, filters: ListResources, te
   }[filters.sort ?? (terms.length ? 'relevance' : 'updated')]
 
   const [rows, [count]] = await Promise.all([
-    prisma.$queryRaw<{ id: string; preview: string | null }[]>`
-      SELECT r."id", left(r."content", 400) AS "preview" FROM "Resource" r WHERE ${where}
+    prisma.$queryRaw<PreviewRow[]>`
+      SELECT r."id", ${preview} FROM "Resource" r WHERE ${where}
       ORDER BY ${order} r."updatedAt" DESC, r."id"
       LIMIT ${filters.limit} OFFSET ${(filters.page - 1) * filters.limit}`,
     prisma.$queryRaw<[{ total: number }]>`SELECT count(*)::int AS "total" FROM "Resource" r WHERE ${where}`,
   ])
 
-  const found = await prisma.resource.findMany({
-    where: { userId, id: { in: rows.map((r) => r.id) } },
-    omit: { content: true },
-    include: { category, tags },
-  })
-  const byId = new Map(found.map((r) => [r.id, r]))
-  const items = rows.flatMap(({ id, preview }) => {
-    const resource = byId.get(id)
-    return resource ? [{ ...resource, preview }] : []
-  })
-  return { items, total: count.total }
+  return { items: await hydrate(userId, rows), total: count.total }
 }

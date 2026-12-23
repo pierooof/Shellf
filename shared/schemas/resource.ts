@@ -17,7 +17,7 @@ export const DEFAULT_LANGUAGE: Record<SnippetType, string> = {
 
 const title = z.string().trim().min(1, 'Escribe un título').max(200, 'Máximo 200 caracteres')
 const description = z.string().trim().max(2000, 'Máximo 2.000 caracteres')
-const content = z.string().max(200_000, 'Máximo 200.000 caracteres').refine((v) => v.trim() !== '', 'Escribe el contenido')
+const content = z.string().max(100_000, 'Máximo 100.000 caracteres').refine((v) => v.trim() !== '', 'Escribe el contenido')
 const language = z.string().refine((id) => Object.hasOwn(LANGUAGES, id), 'Lenguaje no disponible')
 const url = z.string().trim().max(2000, 'Máximo 2.000 caracteres').pipe(
   z.url({ protocol: /^https?$/, error: 'Escribe una URL que empiece por http:// o https://' }),

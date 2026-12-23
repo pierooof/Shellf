@@ -10,6 +10,7 @@ import { requireSameOrigin } from './middlewares/origin.ts'
 import { apiLimiter } from './middlewares/rateLimit.ts'
 import { authRoutes } from './modules/auth/auth.routes.ts'
 import { categoryRoutes } from './modules/categories/categories.routes.ts'
+import { collectionRoutes, publicCollectionRoutes } from './modules/collections/collections.routes.ts'
 import { profileRoutes } from './modules/profile/profile.routes.ts'
 import { resourceRoutes, tagRoutes } from './modules/resources/resources.routes.ts'
 
@@ -57,13 +58,19 @@ export function createApp({ sendMail, authLimit = 10, apiLimit = 300 }: Options)
   api.use('/resources', requireAuth, resourceRoutes)
   api.use('/tags', requireAuth, tagRoutes)
   api.use('/categories', requireAuth, categoryRoutes)
+  api.use('/collections', requireAuth, collectionRoutes)
+  api.use('/public/collections', publicCollectionRoutes)
   api.use(apiNotFound)
   app.use('/api', api)
 
   // En desarrollo el frontend lo sirve Vite y esta carpeta puede no existir.
   app.use('/assets', express.static(path.join(DIST, 'assets'), { immutable: true, maxAge: '1y', fallthrough: false }))
   app.use(express.static(DIST))
-  app.get('/{*path}', (_req, res) => res.sendFile(path.join(DIST, 'index.html')))
+  app.get('/{*path}', (req, res) => {
+    // Los enlaces compartidos son para quien los recibe, no para los buscadores.
+    if (req.path.startsWith('/c/')) res.set('X-Robots-Tag', 'noindex')
+    res.sendFile(path.join(DIST, 'index.html'))
+  })
 
   app.use(errorHandler)
   return app

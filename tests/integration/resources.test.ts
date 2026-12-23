@@ -44,7 +44,7 @@ describe('snippets', () => {
     ['contenido vacío', { content: '' }, 'content'],
     ['lenguaje desconocido', { language: 'klingon' }, 'language'],
     ['demasiadas etiquetas', { tags: Array.from({ length: 11 }, (_, i) => `t${i}`) }, 'tags'],
-    ['contenido enorme', { content: 'x'.repeat(200_001) }, 'content'],
+    ['contenido enorme', { content: 'x'.repeat(100_001) }, 'content'],
   ])('rechaza %s', async (_name, over, field) => {
     const res = await ana.post('/api/resources').send(snippet(over)).expect(400)
     expect(res.body.error.fields).toHaveProperty(field)
