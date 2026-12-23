@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="client/public/favicon.svg" alt="" width="72">
+<img src="client/public/logo.svg" alt="" width="96">
 
 # Shellf
 
