@@ -172,4 +172,4 @@ npx wrangler deploy --config cloudflare/wrangler.jsonc
 
 ## Licencia
 
-Este repositorio no incluye una licencia. Mientras no la tenga, todos los derechos están reservados.
+[MIT](LICENSE) © 2026 Piero Funes
