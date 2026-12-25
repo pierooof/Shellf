@@ -15,7 +15,7 @@ export default defineConfig({
   ],
   // Prueba el frontend compilado y servido por Express, con la CSP de producción.
   webServer: {
-    command: 'vite build --logLevel error && prisma migrate deploy && tsx tests/e2e/server.ts',
+    command: 'vite build --logLevel error && prisma migrate deploy && tsx prisma/demo.ts && tsx tests/e2e/server.ts',
     url: `${url}/api/health`,
     reuseExistingServer: false,
     env: {
@@ -25,6 +25,7 @@ export default defineConfig({
       DATABASE_URL: 'postgresql://shellf:shellf@localhost:5441/shellf_e2e',
       JWT_SECRET: 'secreto-de-e2e-con-mas-de-32-caracteres',
       SMTP_URL: 'smtp://localhost:1025',
+      DEMO_ENABLED: 'true',
       MAIL_FROM: 'Shellf <e2e@shellf.local>',
     },
   },

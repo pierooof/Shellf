@@ -25,3 +25,10 @@ test('en producción arranca con un secreto propio', async () => {
 test('el secreto de ejemplo sirve para probar la imagen en localhost', async () => {
   await expect(load('http://localhost:3000', example)).resolves.toBeDefined()
 })
+
+test('la demo está apagada salvo que se encienda', async () => {
+  expect((await load('https://shellf.example.com')).config.DEMO_ENABLED).toBe(false)
+  vi.resetModules()
+  vi.stubEnv('DEMO_ENABLED', 'true')
+  expect((await load('https://shellf.example.com')).config.DEMO_ENABLED).toBe(true)
+})

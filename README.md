@@ -153,6 +153,7 @@ Para publicarla necesitas PostgreSQL 17, un servicio de correo y un proxy con HT
 | `MAIL_FROM` | Remitente de un dominio verificado en ese servicio |
 | `TRUST_PROXY` | Número de proxies delante de la app, normalmente `1` |
 | `CLIENT_IP_HEADER` | En Railway, `x-real-ip` en lugar de `TRUST_PROXY` |
+| `DEMO_ENABLED` | `true` muestra el botón «Ver demo»; apagado por defecto |
 
 Ejecuta **una sola instancia**: los límites de peticiones se guardan en memoria.
 
@@ -161,6 +162,16 @@ La app pública corre en Railway, detrás del Worker de [cloudflare/worker.js](c
 ```bash
 npx wrangler deploy --config cloudflare/wrangler.jsonc
 ```
+
+### Demo pública
+
+La demo es una cuenta con datos inventados a la que se entra sin contraseña. El servidor rechaza cualquier cambio que intente hacer. Para activarla, crea los datos dentro del contenedor y después define `DEMO_ENABLED=true`:
+
+```bash
+node --import tsx prisma/demo.ts
+```
+
+El comando solo borra y vuelve a crear la cuenta de la demo, así que puedes repetirlo. Al hacerlo se cierran las visitas abiertas y cambia el enlace de su colección pública. En local usa `pnpm db:demo` y `DEMO_ENABLED=true` en `.env`.
 
 ## Seguridad
 

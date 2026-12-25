@@ -42,6 +42,9 @@ export function forgetSession() {
   queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== 'me' })
 }
 
+export const useDemoStatus = () =>
+  useQuery({ queryKey: ['demo'], queryFn: () => api.get<{ enabled: boolean }>('/auth/demo') })
+
 export const useMe = () => useQuery(meQuery)
 export const useResources = (params: Record<string, string>) => {
   const query = new URLSearchParams(params).toString()

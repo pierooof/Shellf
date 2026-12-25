@@ -2,7 +2,7 @@ import type { RequestHandler } from 'express'
 import { config } from '../config.ts'
 import { AppError } from '../lib/errors.ts'
 
-const SAFE = new Set(['GET', 'HEAD', 'OPTIONS'])
+export const SAFE = new Set(['GET', 'HEAD', 'OPTIONS'])
 
 /** Defensa CSRF, además de SameSite: toda escritura debe venir de la propia app. */
 export const requireSameOrigin: RequestHandler = (req, _res, next) => {

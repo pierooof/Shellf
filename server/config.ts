@@ -14,6 +14,7 @@ const schema = z
     SMTP_URL: z.string().min(1).optional(),
     MAIL_FROM: z.string().min(1),
     CLIENT_IP_HEADER: z.string().min(1).optional(),
+    DEMO_ENABLED: z.stringbool().default(false),
     TRUST_PROXY: z.coerce.number().int().min(0).default(0),
   })
   .refine(

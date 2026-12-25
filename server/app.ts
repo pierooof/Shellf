@@ -5,6 +5,7 @@ import { config } from './config.ts'
 import { prisma } from './database/client.ts'
 import type { SendMail } from './lib/mailer.ts'
 import { requireAuth } from './middlewares/auth.ts'
+import { demoReadOnly } from './middlewares/demo.ts'
 import { apiNotFound, errorHandler } from './middlewares/errors.ts'
 import { requireSameOrigin } from './middlewares/origin.ts'
 import { apiLimiter } from './middlewares/rateLimit.ts'
@@ -51,7 +52,7 @@ export function createApp({ sendMail, authLimit = 10, apiLimit = 300 }: Options)
       res.status(503).json({ status: 'error' })
     }
   })
-  api.use(apiLimiter(apiLimit), requireSameOrigin, express.json({ limit: '1mb', reviver: stripNull }))
+  api.use(apiLimiter(apiLimit), requireSameOrigin, demoReadOnly, express.json({ limit: '1mb', reviver: stripNull }))
   api.use((_req, res, next) => {
     res.set('Cache-Control', 'no-store')
     next()

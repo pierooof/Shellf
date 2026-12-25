@@ -2,11 +2,13 @@ import { useMutation } from '@tanstack/react-query'
 import { LogOut, Menu, Plus, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
+import { DEMO_USER_ID } from '../../../shared/demo.ts'
 import type { User } from '../../../shared/schemas/auth.ts'
 import { Logo } from '../components/Logo.tsx'
 import { useToast } from '../components/ui.tsx'
 import { api } from '../lib/api.ts'
 import { forgetSession } from '../lib/queries.ts'
+import { Demo } from './Demo.tsx'
 import { SearchBox } from './SearchBox.tsx'
 import { ThemeToggle } from './theme.tsx'
 
@@ -104,6 +106,7 @@ export function Layout({ user }: { user: User }) {
       </a>
       {menuOpen && <MobileMenu user={user} onClose={() => setMenuOpen(false)} />}
 
+      {user.id === DEMO_USER_ID && <Demo />}
       <header className="bg-page sticky top-0 z-20">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:px-6 lg:gap-4">
           <button type="button" className="btn-icon -ml-2 lg:hidden" aria-label="Abrir menú" onClick={() => setMenuOpen(true)}>

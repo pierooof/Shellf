@@ -82,7 +82,7 @@ flowchart LR
 ```text
 docker/                 SQL que crea la base de datos de los tests E2E
 docs/PROJECT_PLAN.md
-prisma/                 schema.prisma, migrations/, seed.ts
+prisma/                 schema.prisma, migrations/, seed.ts, demo.ts
 shared/schemas/         auth, resource, collection
 server/
   app.ts                composición de Express
@@ -333,6 +333,7 @@ Debe ejecutarse **una sola instancia** mientras los límites de peticiones se gu
 | `MAIL_FROM` | Sí | Remitente de los correos |
 | `TRUST_PROXY` | No | Número de proxies inversos; 0 por defecto |
 | `CLIENT_IP_HEADER` | No | Cabecera con la IP del visitante que garantiza el hosting; en Railway, `x-real-ip`. Tiene prioridad sobre `TRUST_PROXY` |
+| `DEMO_ENABLED` | No | Activa la demo pública de solo lectura; apagada por defecto |
 
 La app valida las variables al arrancar y se detiene con un mensaje claro si falta alguna.
 

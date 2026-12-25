@@ -5,6 +5,7 @@ import {
   registerSchema,
   resetPasswordSchema,
 } from '../../../shared/schemas/auth.ts'
+import { config } from '../../config.ts'
 import type { SendMail } from '../../lib/mailer.ts'
 import { clearSessionCookie, readSession, setSessionCookie } from '../../middlewares/auth.ts'
 import { parse } from '../../middlewares/validate.ts'
@@ -19,6 +20,16 @@ export const register: RequestHandler = async (req, res) => {
 
 export const login: RequestHandler = async (req, res) => {
   const { user, session } = await service.login(parse(loginSchema, req.body))
+  await setSessionCookie(res, session)
+  res.json(toUser(user))
+}
+
+export const demoStatus: RequestHandler = (_req, res) => {
+  res.json({ enabled: config.DEMO_ENABLED })
+}
+
+export const enterDemo: RequestHandler = async (_req, res) => {
+  const { user, session } = await service.enterDemo()
   await setSessionCookie(res, session)
   res.json(toUser(user))
 }

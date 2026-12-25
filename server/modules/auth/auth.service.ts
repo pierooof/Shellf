@@ -1,7 +1,8 @@
 import type { LoginInput, RegisterInput } from '../../../shared/schemas/auth.ts'
+import { DEMO_USER_ID } from '../../../shared/demo.ts'
 import { config } from '../../config.ts'
 import { isMissingRecord, isUniqueViolation } from '../../database/errors.ts'
-import { AppError } from '../../lib/errors.ts'
+import { AppError, notFound } from '../../lib/errors.ts'
 import type { SendMail } from '../../lib/mailer.ts'
 import { hashPassword, verifyPassword } from '../../lib/password.ts'
 import { randomToken, sha256 } from '../../lib/token.ts'
@@ -28,6 +29,13 @@ export async function login({ email, password }: LoginInput) {
   const user = await repo.findUserByEmail(email)
   const valid = await verifyPassword(password, user?.passwordHash ?? null)
   if (!user || !valid) throw new AppError(401, 'BAD_CREDENTIALS', 'Email o contraseña incorrectos.')
+  return { user, session: await startSession(user.id) }
+}
+
+/** La demo no tiene contraseña que pedir: basta con que esté encendida y sus datos creados. */
+export async function enterDemo() {
+  const user = config.DEMO_ENABLED && (await repo.findUserById(DEMO_USER_ID))
+  if (!user) throw notFound('La demo no está disponible')
   return { user, session: await startSession(user.id) }
 }
 

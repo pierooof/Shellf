@@ -15,7 +15,7 @@ import { FormError, TextField, useTitle } from '../../components/ui.tsx'
 import { Letters } from '../collections/Shelf.tsx'
 import { api } from '../../lib/api.ts'
 import { useFormErrors } from '../../lib/forms.ts'
-import { meQuery, queryClient } from '../../lib/queries.ts'
+import { meQuery, queryClient, useDemoStatus } from '../../lib/queries.ts'
 
 function AuthLayout({ title, children, footer }: { title: string; children: ReactNode; footer?: ReactNode }) {
   useTitle(title)
@@ -54,6 +54,8 @@ export function Login() {
     onSuccess: enter,
     onError: fail,
   })
+  const demo = useMutation({ mutationFn: () => api.post<User>('/auth/demo'), onSuccess: enter, onError: fail })
+  const demoEnabled = useDemoStatus().data?.enabled
   return (
     <AuthLayout
       title="Entra en tu biblioteca"
@@ -80,6 +82,11 @@ export function Login() {
         <button className="btn btn-primary h-10 w-full" disabled={login.isPending}>
           Entrar
         </button>
+        {demoEnabled && (
+          <button type="button" className="btn btn-secondary h-10 w-full" disabled={demo.isPending} onClick={() => demo.mutate()}>
+            Ver demo
+          </button>
+        )}
         <p>
           <Link to="/forgot-password" className="link">
             He olvidado mi contraseña
