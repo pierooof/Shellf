@@ -24,6 +24,8 @@ jobs:
           DATABASE_URL: postgresql://shellf:shellf@localhost:5441/shellf
       - run: pnpm typecheck
       - run: pnpm db:up
+        env:
+          JWT_SECRET: no-se-usa  # compose.yaml lo exige aunque no se arranque el servicio app
       - run: pnpm test
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e --workers=4
